@@ -1,5 +1,10 @@
 package main
 
-func main()  {
-	startRepl(&config{})
+import "github.com/zoiddev/pokedexcli/internal/pokeapi"
+
+func main() {
+	cfg := &config{
+		pokeapiClient: pokeapi.NewClient(),
+	}
+	startRepl(cfg)
 }
